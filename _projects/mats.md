@@ -28,150 +28,149 @@ As a class, we were tasked with analyzing a base torque wrench design both with 
 
 <h3 id="proposed-statement">Hand Calculations</h3>
 
-The analysis done on the provided base design is carried out by the matlab script shown below. It takes the wrench design's length of 16", width of 0.45" and thickness of 0.5", and applies a torque of 600 in-lbf. For the analysis, the wrench is treated as a beam in pure bending, ignoring any stress concentrations created by the true boundary conditions.
+The analysis done on the provided base design is carried out by the MATLAB script shown below. It takes the wrench design's length of 16", width of 0.45" and thickness of 0.5", and applies a torque of 600 in-lbf. For the analysis, the wrench is treated as a beam in pure bending, ignoring any stress concentrations created by the true boundary conditions.
 
 
 **MATLAB:** 
 
 % Script formatting made nicer by ChatGPT
 
-clear;
-clc;
+clear; clc;
 
-%% Material and Geometry Inputs
+%% Material and Geometry Inputs  
 
-name = 'M42 Steel';  % Material name
+name = 'M42 Steel';  % Material name  
 
-M = 600;             % Maximum torque (in-lbf)
-L = 16;              % Length to load application (in)
-h = 0.45;            % Width (in)
-b = 0.5;             % Thickness (in)
+M = 600;             % Maximum torque (in-lbf)  
+L = 16;              % Length to load application (in)  
+h = 0.45;            % Width (in)  
+b = 0.5;             % Thickness (in)  
 
-E = 32E6;            % Young's modulus (psi)
-nu = 0.29;           % Poisson's ratio
-su = 370E3;          % Yield or ultimate strength (psi)
-KIC = 15E3;          % Fracture toughness (psi*sqrt(in))
-sfatigue = 150E3;    % Fatigue strength at 10^5 cycles, R = -1 (psi)
+E = 32E6;            % Young's modulus (psi)  
+nu = 0.29;           % Poisson's ratio  
+su = 370E3;          % Yield or ultimate strength (psi)  
+KIC = 15E3;          % Fracture toughness (psi*sqrt(in))  
+sfatigue = 150E3;    % Fatigue strength at 10^5 cycles, R = -1 (psi)  
 
-%% Design Requirements
+%% Design Requirements  
 
-a = 0.04;            % Assumed crack depth (in)
-Y = 1.12;            % Edge crack geometry correction factor
+a = 0.04;            % Assumed crack depth (in)  
+Y = 1.12;            % Edge crack geometry correction factor  
 
-delta_min = 1;       % Minimum required deflection (in)
-Xo = 2;              % Required strength safety factor
-XK = 2;              % Required crack growth safety factor
-XS = 1.5;            % Required fatigue safety factor
+delta_min = 1;       % Minimum required deflection (in)  
+Xo = 2;              % Required strength safety factor  
+XK = 2;              % Required crack growth safety factor  
+XS = 1.5;            % Required fatigue safety factor  
 
-%% Cross-Sectional Properties
+%% Cross-Sectional Properties  
 
-A = b*h;             % Cross-sectional area (in^2)
-I = b*h^3/12;        % Area moment of inertia (in^4)
-c = h/2;             % Distance to outermost fiber (in)
+A = b*h;             % Cross-sectional area (in^2)  
+I = b*h^3/12;        % Area moment of inertia (in^4)  
+c = h/2;             % Distance to outermost fiber (in)  
 
-%% Stress and Deflection Analysis
+%% Stress and Deflection Analysis  
 
-F = M/L;                       % Applied force (lbf)
-delta = F\*L^3/(3\*E*I);          % Load point deflection (in)
-sigma_max = M*c/I;              % Maximum normal stress (psi)
+F = M/L;                       % Applied force (lbf)  
+delta = F\*L^3/(3\*E*I);       % Load point deflection (in)  
+sigma_max = M*c/I;             % Maximum normal stress (psi)  
 
-%% Strength Analysis
+%% Strength Analysis  
 
-SF_strength = su/sigma_max;
+SF_strength = su/sigma_max;  
 
-%% Crack Growth Analysis
+%% Crack Growth Analysis  
 
-KI = Y\*sigma_max\*sqrt(pi*a);
-SF_crack = KIC/KI;
+KI = Y\*sigma_max\*sqrt(pi*a);  
+SF_crack = KIC/KI;  
 
-%% Fatigue Analysis
+%% Fatigue Analysis  
 
-% Fully reversed loading (R = -1)
-sigma_a = sigma_max;
-sigma_m = 0;
+% Fully reversed loading (R = -1)  
+sigma_a = sigma_max;  
+sigma_m = 0;  
 
-SF_fatigue = sfatigue/sigma_a;
+SF_fatigue = sfatigue/sigma_a;  
 
-%% Margins of Safety
+%% Margins of Safety  
 
-MS_deflection = delta/delta_min - 1;
-MS_strength = SF_strength/Xo - 1;
-MS_crack = SF_crack/XK - 1;
-MS_fatigue = SF_fatigue/XS - 1;
+MS_deflection = delta/delta_min - 1;  
+MS_strength = SF_strength/Xo - 1;  
+MS_crack = SF_crack/XK - 1;  
+MS_fatigue = SF_fatigue/XS - 1;  
 
-%% Outputs
+%% Outputs  
 
-fprintf('Material: %s\n\n', name);
+fprintf('Material: %s\n\n', name);  
 
-fprintf('Stress and deflection analysis\n\n');
+fprintf('Stress and deflection analysis\n\n');  
 
-fprintf('load point deflection = %.3f in', delta);
-if delta < delta_min
-    fprintf('  (fails this criterion)');
-end
-fprintf('\n');
+fprintf('load point deflection = %.3f in', delta);  
+if delta < delta_min  
+    fprintf('  (fails this criterion)');  
+end  
+fprintf('\n');  
 
-fprintf('max normal stress = %.2f ksi\n', sigma_max/1000);
+fprintf('max normal stress = %.2f ksi\n', sigma_max/1000);  
 
-fprintf('\nSafety factor results\n\n');
+fprintf('\nSafety factor results\n\n');  
 
-fprintf('safety factor for strength = %.2f', SF_strength);
-if SF_strength < Xo
-    fprintf('  (fails this criterion)');
-end
-fprintf('\n');
+fprintf('safety factor for strength = %.2f', SF_strength);  
+if SF_strength < Xo  
+    fprintf('  (fails this criterion)');  
+end  
+fprintf('\n');  
 
-fprintf('safety factor for crack growth = %.2f', SF_crack);
-if SF_crack < XK
-    fprintf('  (fails this criterion)');
-end
-fprintf('\n');
+fprintf('safety factor for crack growth = %.2f', SF_crack);  
+if SF_crack < XK  
+    fprintf('  (fails this criterion)');  
+end  
+fprintf('\n');  
 
-fprintf('safety factor for fatigue = %.2f', SF_fatigue);
-if SF_fatigue < XS
-    fprintf('  (fails this criterion)');
-end
-fprintf('\n');
+fprintf('safety factor for fatigue = %.2f', SF_fatigue);  
+if SF_fatigue < XS  
+    fprintf('  (fails this criterion)');  
+end  
+fprintf('\n');  
 
-%% Overall Design Evaluation
+%% Overall Design Evaluation  
 
-fprintf('\nMargins of safety\n\n');
+fprintf('\nMargins of safety\n\n');  
 
-fprintf('Deflection margin = %.3f\n', MS_deflection);
-fprintf('Strength margin   = %.3f\n', MS_strength);
-fprintf('Crack margin      = %.3f\n', MS_crack);
-fprintf('Fatigue margin    = %.3f\n', MS_fatigue);
+fprintf('Deflection margin = %.3f\n', MS_deflection);  
+fprintf('Strength margin   = %.3f\n', MS_strength);  
+fprintf('Crack margin      = %.3f\n', MS_crack);  
+fprintf('Fatigue margin    = %.3f\n', MS_fatigue);  
 
-if all([MS_deflection, MS_strength, MS_crack, MS_fatigue] >= 0)
-    fprintf('\nDESIGN PASSES ALL REQUIREMENTS\n');
-else
-    fprintf('\nDESIGN FAILS REQUIREMENTS\n');
-end
+if all([MS_deflection, MS_strength, MS_crack, MS_fatigue] >= 0)  
+    fprintf('\nDESIGN PASSES ALL REQUIREMENTS\n');  
+else  
+    fprintf('\nDESIGN FAILS REQUIREMENTS\n');  
+end  
 
 
 **Script output:**
 
-Material: M42 Steel
+Material: M42 Steel  
 
-Stress and deflection analysis
+Stress and deflection analysis  
 
-load point deflection = 0.421 in  (fails this criterion)
-max normal stress = 35.56 ksi
+load point deflection = 0.421 in  (fails this criterion)  
+max normal stress = 35.56 ksi  
 
-Safety factor results
+Safety factor results  
 
-safety factor for strength = 10.41
-safety factor for crack growth = 1.06  (fails this criterion)
-safety factor for fatigue = 4.22
+safety factor for strength = 10.41  
+safety factor for crack growth = 1.06  (fails this criterion)  
+safety factor for fatigue = 4.22  
 
-Margins of safety
+Margins of safety  
 
-Deflection margin = -0.579
-Strength margin   = 4.203
-Crack margin      = -0.469
-Fatigue margin    = 1.812
+Deflection margin = -0.579  
+Strength margin   = 4.203  
+Crack margin      = -0.469  
+Fatigue margin    = 1.812  
 
-DESIGN FAILS REQUIREMENTS
+DESIGN FAILS REQUIREMENTS  
 
 **FEA Output**
 
@@ -206,47 +205,47 @@ explain material used and properties
 
 **hand calcs**
 
-New Matlab input:
+New Matlab input:  
 
-name = 'Cast Ti-6Al-4V';
+name = 'Cast Ti-6Al-4V';  
 
-M = 600;
-L = 16;
-h = 0.40;
-b = 0.50;
+M = 600;  
+L = 16;  
+h = 0.40;  
+b = 0.50;  
 
-E = 16.7E6;
-nu = 0.34;
-su = 114E3;       % Yield strength
-KIC = 94.2E3;     % Fracture toughness
-sfatigue = 92E3;  % Conservative fatigue strength
+E = 16.7E6;  
+nu = 0.34;  
+su = 114E3;       % Yield strength  
+KIC = 94.2E3;     % Fracture toughness  
+sfatigue = 92E3;  % Conservative fatigue strength  
 
-a = 0.04;
-Y = 1.12;
+a = 0.04;  
+Y = 1.12;  
 
-Output:
+Output:  
 
-Material: Cast Ti-6Al-4V
+Material: Cast Ti-6Al-4V  
 
-Stress and deflection analysis
+Stress and deflection analysis  
 
-load point deflection = 1.150 in
-max normal stress = 45.00 ksi
+load point deflection = 1.150 in  
+max normal stress = 45.00 ksi  
 
-Safety factor results
+Safety factor results  
 
-safety factor for strength = 2.53
-safety factor for crack growth = 5.27
-safety factor for fatigue = 2.04
+safety factor for strength = 2.53  
+safety factor for crack growth = 5.27  
+safety factor for fatigue = 2.04  
 
-Margins of safety
+Margins of safety  
 
-Deflection margin = 0.150
-Strength margin   = 0.267
-Crack margin      = 1.636
-Fatigue margin    = 0.363
+Deflection margin = 0.150  
+Strength margin   = 0.267  
+Crack margin      = 1.636  
+Fatigue margin    = 0.363  
 
-DESIGN PASSES ALL REQUIREMENTS
+DESIGN PASSES ALL REQUIREMENTS  
 
 **Diagram of FEA**
 
