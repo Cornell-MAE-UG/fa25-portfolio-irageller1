@@ -31,7 +31,7 @@ As a class, we were tasked with analyzing a base torque wrench design both with 
 The analysis done on the provided base design is carried out by the MATLAB script shown below. It takes the wrench design's length of 16", width of 0.45" and thickness of 0.5", and applies a torque of 600 in-lbf. For the analysis, the wrench is treated as a beam in pure bending, ignoring any stress concentrations created by the true boundary conditions.
 
 
-**MATLAB:** 
+**MATLAB Hand Calculations:** 
 
 ```matlab
 % Script formatting made nicer by ChatGPT
@@ -228,9 +228,9 @@ Here is the final design of my wrench and a drawing with key dimensions. This ge
 
 explain material used and properties
 
-**hand calcs**
+**Hand Calculations**
 
-New Matlab input:  
+New Matlab input into the script above:  
 
 ```matlab
 name = 'Cast Ti-6Al-4V';  
@@ -284,7 +284,7 @@ The image below shows how the boundary conditions and loads were set up for the 
     <img src="{{ '/assets/images/setup.png' | relative_url }}" alt="FEA Setup" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-**contour plot from fea**
+**Contour plot from FEA**
 
 The image below is the contour plot of normal stress. Stress at various point along the length of the wrench match up with values that can be found from beam bending stress hand calculations. The stress concentration at the drive have been significantly reduced, but the stress is still higher than expected, but the margins are positive.
 
@@ -292,7 +292,7 @@ The image below is the contour plot of normal stress. Stress at various point al
     <img src="{{ '/assets/images/myStress.png' | relative_url }}" alt="custom stress" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-**fea summary**
+**FEA summary**
 
 See above for the stress contour. Below is the deflection result, which illustrates acceptable deflection.
 
@@ -300,11 +300,11 @@ See above for the stress contour. Below is the deflection result, which illustra
     <img src="{{ '/assets/images/myDeformation.png' | relative_url }}" alt="custom deformation" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-Combined summary: max stress of 76ksi, and max deflection of 1.1392in.
+Combined summary: max stress of 76ksi, and max deflection of 1.1392in. All requirements are met.
 
-**weight, Cost, and Environment**
+**Weight, Cost, and Environment**
 
-
+Enter info
 
 <hr class="subsection-divider" />
 
