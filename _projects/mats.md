@@ -33,6 +33,7 @@ The analysis done on the provided base design is carried out by the MATLAB scrip
 
 **MATLAB:** 
 
+```matlab
 % Script formatting made nicer by ChatGPT
 
 clear; clc;
@@ -71,7 +72,7 @@ c = h/2;             % Distance to outermost fiber (in)
 %% Stress and Deflection Analysis  
 
 F = M/L;                       % Applied force (lbf)  
-delta = F\*L^3/(3\*E*I);       % Load point deflection (in)  
+delta = F*L^3/(3*E*I);         % Load point deflection (in)
 sigma_max = M*c/I;             % Maximum normal stress (psi)  
 
 %% Strength Analysis  
@@ -80,7 +81,7 @@ SF_strength = su/sigma_max;
 
 %% Crack Growth Analysis  
 
-KI = Y\*sigma_max\*sqrt(pi*a);  
+KI = Y*sigma_max*sqrt(pi*a);
 SF_crack = KIC/KI;  
 
 %% Fatigue Analysis  
@@ -146,10 +147,12 @@ if all([MS_deflection, MS_strength, MS_crack, MS_fatigue] >= 0)
 else  
     fprintf('\nDESIGN FAILS REQUIREMENTS\n');  
 end  
+```
 
 
 **Script output:**
 
+```text
 Material: M42 Steel  
 
 Stress and deflection analysis  
@@ -171,10 +174,21 @@ Crack margin      = -0.469
 Fatigue margin    = 1.812  
 
 DESIGN FAILS REQUIREMENTS  
+```
 
 **FEA Output**
 
-Insert fea pictures and numerical outputs
+The FEM deformation result below confirms that the wrench doesn't have enough defelction.
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/BaselineDeformation.png' | relative_url }}" alt="ANSYS Deformation" class="center-image odp-hero-image" width="40%"/>
+</div>
+
+The FEM result below shows the normal stress in the wrench. The stress shown here is much larger than that from the hand calculations.
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/BaselineStress.png' | relative_url }}" alt="ANSYS Normal Stress" class="center-image odp-hero-image" width="40%"/>
+</div>
 
 <hr class="subsection-divider" />
 
@@ -197,7 +211,14 @@ Insert fea pictures and numerical outputs
 
 **Final design**
 
-put in cad photo with all key dimensions
+Here is the final design of my wrench and a drawing with key dimensions
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/cadflic.png' | relative_url }}" alt="CAD picture" class="center-image odp-hero-image" width="40%"/>
+</div>
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/Dimensions.png' | relative_url }}" alt="Drawing Picture" class="center-image odp-hero-image" width="40%"/>
+</div>
 
 **Material**
 
@@ -207,6 +228,7 @@ explain material used and properties
 
 New Matlab input:  
 
+```matlab
 name = 'Cast Ti-6Al-4V';  
 
 M = 600;  
@@ -222,9 +244,11 @@ sfatigue = 92E3;  % Conservative fatigue strength
 
 a = 0.04;  
 Y = 1.12;  
+```
 
 Output:  
 
+```text
 Material: Cast Ti-6Al-4V  
 
 Stress and deflection analysis  
@@ -246,14 +270,29 @@ Crack margin      = 1.636
 Fatigue margin    = 0.363  
 
 DESIGN PASSES ALL REQUIREMENTS  
+```
 
 **Diagram of FEA**
 
-enter info
+The image below shows the setup for the FEA
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/setup.png' | relative_url }}" alt="FEA Setup" class="center-image odp-hero-image" width="40%"/>
+</div>
 
 **Contor plot from fea**
 
-enter image
+The image below confirms there is acceptable deflection
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/myDeformation.png' | relative_url }}" alt="custom deformation" class="center-image odp-hero-image" width="40%"/>
+</div>
+
+The image below confirms that the FOS > 2
+
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/myStress.png' | relative_url }}" alt="custom stress" class="center-image odp-hero-image" width="40%"/>
+</div>
 
 **fea summary**
 
@@ -261,7 +300,7 @@ put in cad photo
 
 **weight and such**
 
-insert info
+
 
 <hr class="subsection-divider" />
 
