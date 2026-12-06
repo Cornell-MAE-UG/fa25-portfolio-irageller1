@@ -176,6 +176,8 @@ Fatigue margin    = 1.812
 DESIGN FAILS REQUIREMENTS  
 ```
 
+So, as shown above the maximum normal stress is 35.56 ksi (which provides a SF for yield of >2) and a deflection of 0.421in.
+
 **FEA Output**
 
 The FEM deformation result below confirms that the wrench doesn't have enough defelction.
@@ -184,11 +186,13 @@ The FEM deformation result below confirms that the wrench doesn't have enough de
     <img src="{{ '/assets/images/BaselineDeformation.png' | relative_url }}" alt="ANSYS Deformation" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-The FEM result below shows the normal stress in the wrench. The stress shown here is much larger than that from the hand calculations.
+The FEM result below shows the normal stress in the wrench. The max stress shown here is much larger than that from the hand calculations.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/BaselineStress.png' | relative_url }}" alt="ANSYS Normal Stress" class="center-image odp-hero-image" width="40%"/>
 </div>
+
+Combined summary: max stress of 96ksi, and max deflection of 0.4667in.
 
 <hr class="subsection-divider" />
 
@@ -211,7 +215,7 @@ The FEM result below shows the normal stress in the wrench. The stress shown her
 
 **Final design**
 
-Here is the final design of my wrench and a drawing with key dimensions
+Here is the final design of my wrench and a drawing with key dimensions. This geometry was the result of iteration on the original design, but with the material described below. This provides >1in of deflection, and keeps the FOS against yield above 2. The extra material in a circle around the drive enables a larger fillet radius off of the drive and decrease the stress concentration.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/cadflic.png' | relative_url }}" alt="CAD picture" class="center-image odp-hero-image" width="40%"/>
@@ -274,21 +278,15 @@ DESIGN PASSES ALL REQUIREMENTS
 
 **Diagram of FEA**
 
-The image below shows the setup for the FEA
+The image below shows how the boundary conditions and loads were set up for the FEM. At location A (yellow) a displacement of 0in is enforced in all directions. At location B (red) a 37.5lbf load is applied, as the lever arm is still 16in.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/setup.png' | relative_url }}" alt="FEA Setup" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-**Contor plot from fea**
+**contour plot from fea**
 
-The image below confirms there is acceptable deflection
-
-<div class="odp-breakout">
-    <img src="{{ '/assets/images/myDeformation.png' | relative_url }}" alt="custom deformation" class="center-image odp-hero-image" width="40%"/>
-</div>
-
-The image below confirms that the FOS > 2
+The image below is the contour plot of normal stress. Stress at various point along the length of the wrench match up with values that can be found from beam bending stress hand calculations. The stress concentration at the drive have been significantly reduced, but the stress is still higher than expected, but the margins are positive.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/myStress.png' | relative_url }}" alt="custom stress" class="center-image odp-hero-image" width="40%"/>
@@ -296,9 +294,15 @@ The image below confirms that the FOS > 2
 
 **fea summary**
 
-put in cad photo
+See above for the stress contour. Below is the deflection result, which illustrates acceptable deflection.
 
-**weight and such**
+<div class="odp-breakout">
+    <img src="{{ '/assets/images/myDeformation.png' | relative_url }}" alt="custom deformation" class="center-image odp-hero-image" width="40%"/>
+</div>
+
+Combined summary: max stress of 76ksi, and max deflection of 1.1392in.
+
+**weight, Cost, and Environment**
 
 
 
