@@ -1,8 +1,8 @@
 ---
 layout: project
-title: Fluid Mechanical Dissection
-description: Looking at how fluid machines work
-technologies: [fluid mechanics]
+title: 3260 System Analysis
+description: Looking at how hears and pacemakers work
+technologies: [system dynamics]
 image: /assets/images/spaceship-design.jpg
 ---
 
