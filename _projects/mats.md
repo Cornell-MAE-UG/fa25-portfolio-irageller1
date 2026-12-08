@@ -208,8 +208,11 @@ This large difference is due to the stress concentrations that reveal themselves
 
 2. **How do the FEM and hand calculated displacements compare? If they differ, why?**
 
-   Answer
+These values are similar, but but them FEM displacement is slightly larger. Finding the percent difference:
 
+`|(0.42-0.47)/([0.42+0.47]/2)| * 100% = 10%`
+
+This is much less of a difference than before, and the under estimation of the hand calculations is likely due to the fact that it doesn't account for deflection from shear stress. Also, the difference in the modeling of the boundary conditions likely contributed to the difference.
 
 <hr class="subsection-divider" />
 
@@ -230,7 +233,7 @@ Here is the final design of my wrench and a drawing with key dimensions. This ge
 
 **Material**
 
-explain material used and properties
+The material used for my wrench design is Ti-6Al-4V, cast. This was selected due to its high strength to weight ratio, to help pass yield margins, and then its low stiffness compared to steel, so it achieves the desired deflection. Additionally, it being a cast material makes it easy to mass manufacture. Lastly, this material is very strong against fatigue and fracture failure to help pass those requirements.
 
 **Hand Calculations**
 
@@ -308,7 +311,16 @@ Combined summary: max stress of 76ksi, and max deflection of 1.1392in. All requi
 
 **Weight, Cost, and Environment**
 
-Enter info
+From solidworks, the volume of the wrench is 3.87 in^3. From granta, the material is 0.16 lb/in^3. So the wrench weighs 0.62 lb. 
+
+Based on the cost of 11.6 $/lb, the wrench costs $7.18.
+
+The material can be recycled
+
+The material has excelent metal casting ability (which is how it would be made), and it also is machinable if needed.
+
+The material is excellently corrosion resistant against fresh and salt water, weak acids, weak alkalis, and organic solvents.
+
 
 <hr class="subsection-divider" />
 
@@ -316,16 +328,16 @@ Enter info
 
 1. **What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
 
-   Answer
+I would want to consider the ergonomics of the handle of the design. Being able to survive mechanically is the bare minimum in terms of consumer products, so people won't buy my design if it isn't comforatable and easy to use. So, I would look into how to incorporate a more rounded handle into the design potencially with a rubber sleave.
 
 2. **What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-   Answer
+I would need to learn a lot more about the casting process to make this wrench on a large scale. I would need to learn how to make the negative molds, and then ensure that my casting process is good enough that there are minimal voids and other casting defects.
 
 3. **Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
 
-   Answer
+If my job depended on it, I would ask people I know who have the knowledge I'm missing. If I couldn't get all of the info I needed from that, I would also likely get a textbook on casting to make sure that all of the knowledge I need about casting and its typical processes are available to me.
 
 4. **As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-   Answer
+Lifelong learning is essential for engineers for two main reasons. First, there is an infinite amount of processes and methods that are the best approach for a given situation, so its imposible to ever know everything about everything. Second, there is constantly new methods and materials being developed, so to make sure you are using the best method for a given process you need to be constantly learning to stay up to date.
