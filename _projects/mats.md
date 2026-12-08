@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Torque Wrench Design and Analysis
-description: Creating a vaiable torque wrench
+description: Creating a viable torque wrench
 technologies: [Mechanical Design]
 image: /assets/images/radio-machine.jpg
 show_header_image: false
@@ -17,7 +17,7 @@ show_header_image: false
 </div>
 
 <p class="odp-intro">
-As a class, we were tasked with analyzing a base torque wrench design both with analytical calculations and FEA, then to come up with our own design to meet specific constraints and valadate with analytical calculations and FEA.
+As a class, we were tasked with analyzing a base torque wrench design using both analytical calculations and FEA, then coming up with our own design to meet specific constraints and validating it with analytical calculations and FEA.
 </p>
 
 <div class="odp-page" markdown="1">
@@ -176,11 +176,11 @@ Fatigue margin    = 1.812
 DESIGN FAILS REQUIREMENTS  
 ```
 
-So, as shown above the maximum normal stress is 35.56 ksi (which provides a SF for yield of >2) and a deflection of 0.421in.
+So, as shown above, the maximum normal stress is 35.56 ksi (which provides an SF for yield of >2), and the deflection is 0.421 in.
 
 **FEA Output**
 
-The FEM deformation result below confirms that the wrench doesn't have enough defelction.
+The FEM deformation result below confirms that the wrench doesn't have enough deflection.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/BaselineDeformation.png' | relative_url }}" alt="ANSYS Deformation" class="center-image odp-hero-image" width="40%"/>
@@ -192,7 +192,7 @@ The FEM result below shows the normal stress in the wrench. The max stress shown
     <img src="{{ '/assets/images/BaselineStress.png' | relative_url }}" alt="ANSYS Normal Stress" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-Combined summary: max stress of 96ksi, and max deflection of 0.4667in.
+Combined summary: max stress of 96 ksi and max deflection of 0.4667 in.
 
 <hr class="subsection-divider" />
 
@@ -200,19 +200,19 @@ Combined summary: max stress of 96ksi, and max deflection of 0.4667in.
 
 1. **How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?**
 
-The FEM and hand calculated maximum normal stresses are significantly different. Finding the percent difference:
+The FEM and hand-calculated maximum normal stresses are significantly different. Finding the percent difference:
 
 `|(35.6-96.2)/([35.6+96.2]/2)| * 100% = 92%`
 
-This large difference is due to the stress concentrations that reveal themselves through the the FEM. Because of the sharp corners of the wrench with no fillet, there is an immense stress concentration that wasn't accounted for in the simple hand calculation.
+This large difference is due to the stress concentrations revealed by the FEM. Because the wrench has sharp corners with no fillet, there is an immense stress concentration that wasn't accounted for in the simple hand calculation.
 
 2. **How do the FEM and hand calculated displacements compare? If they differ, why?**
 
-These values are similar, but but them FEM displacement is slightly larger. Finding the percent difference:
+These values are similar, but the FEM displacement is slightly larger. Finding the percent difference:
 
 `|(0.42-0.47)/([0.42+0.47]/2)| * 100% = 10%`
 
-This is much less of a difference than before, and the under estimation of the hand calculations is likely due to the fact that it doesn't account for deflection from shear stress. Also, the difference in the modeling of the boundary conditions likely contributed to the difference.
+This is much less of a difference than before, and the underestimation in the hand calculations is likely due to the fact that they don't account for deflection from shear stress. Also, the difference in how the boundary conditions were modeled likely contributed to the result.
 
 <hr class="subsection-divider" />
 
@@ -222,7 +222,7 @@ This is much less of a difference than before, and the under estimation of the h
 
 **Final design**
 
-Here is the final design of my wrench and a drawing with key dimensions. This geometry was the result of iteration on the original design, but with the material described below. This provides >1in of deflection, and keeps the FOS against yield above 2. The extra material in a circle around the drive enables a larger fillet radius off of the drive and decrease the stress concentration.
+Here is the final design of my wrench and a drawing with key dimensions. This geometry was the result of iterating on the original design using the material described below. It provides >1 in of deflection and keeps the FOS against yield above 2. The extra material in a circle around the drive enables a larger fillet radius off the drive and decreases the stress concentration.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/cadflic.png' | relative_url }}" alt="CAD picture" class="center-image odp-hero-image" width="40%"/>
@@ -233,11 +233,11 @@ Here is the final design of my wrench and a drawing with key dimensions. This ge
 
 **Material**
 
-The material used for my wrench design is Ti-6Al-4V, cast. This was selected due to its high strength to weight ratio, to help pass yield margins, and then its low stiffness compared to steel, so it achieves the desired deflection. Additionally, it being a cast material makes it easy to mass manufacture. Lastly, this material is very strong against fatigue and fracture failure to help pass those requirements.
+The material used for my wrench design is cast Ti-6Al-4V. It was selected for its high strength-to-weight ratio, which helps it pass the yield margins, and its low stiffness compared to steel, which allows it to achieve the desired deflection. Additionally, using a cast material makes the wrench easy to mass-produce. Lastly, this material is highly resistant to fatigue and fracture, helping it pass those requirements.
 
 **Hand Calculations**
 
-New Matlab input into the script above:  
+New MATLAB input for the script above:
 
 ```matlab
 name = 'Cast Ti-6Al-4V';  
@@ -285,7 +285,7 @@ DESIGN PASSES ALL REQUIREMENTS
 
 **Diagram of FEA**
 
-The image below shows how the boundary conditions and loads were set up for the FEM. At location A (yellow) a displacement of 0in is enforced in all directions. At location B (red) a 37.5lbf load is applied, as the lever arm is still 16in.
+The image below shows how the boundary conditions and loads were set up for the FEM. At location A (yellow), a displacement of 0 in is enforced in all directions. At location B (red), a 37.5 lbf load is applied, as the lever arm is still 16 in.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/setup.png' | relative_url }}" alt="FEA Setup" class="center-image odp-hero-image" width="40%"/>
@@ -293,7 +293,7 @@ The image below shows how the boundary conditions and loads were set up for the 
 
 **Contour plot from FEA**
 
-The image below is the contour plot of normal stress. Stress at various point along the length of the wrench match up with values that can be found from beam bending stress hand calculations. The stress concentration at the drive have been significantly reduced, but the stress is still higher than expected, but the margins are positive.
+The image below is the contour plot of normal stress. Stresses at various points along the length of the wrench match the values found using hand calculations for beam-bending stress. The stress concentration at the drive has been significantly reduced. Although the stress is still higher than expected, the margins are positive.
 
 <div class="odp-breakout">
     <img src="{{ '/assets/images/myStress.png' | relative_url }}" alt="custom stress" class="center-image odp-hero-image" width="40%"/>
@@ -307,32 +307,32 @@ See above for the stress contour. Below is the deflection result, which illustra
     <img src="{{ '/assets/images/myDeformation.png' | relative_url }}" alt="custom deformation" class="center-image odp-hero-image" width="40%"/>
 </div>
 
-Combined summary: max stress of 76ksi, and max deflection of 1.1392in. All requirements are met.
+Combined summary: max stress of 76 ksi and max deflection of 1.1392 in. All requirements are met.
 
 **Weight, Cost, and Environment**
 
-From solidworks, the volume of the wrench is 3.87 in^3. From granta, the material is 0.16 lb/in^3. So the wrench weighs 0.62 lb. 
+From SolidWorks, the volume of the wrench is 3.87 in^3. From Granta, the material density is 0.16 lb/in^3. Therefore, the wrench weighs 0.62 lb.
 
-Based on the cost of 11.6 $/lb, the wrench costs $7.18.
+Based on a cost of $11.60/lb, the wrench costs $7.18.
 
-The material can be recycled
+The material can be recycled.
 
-The material has excelent metal casting ability (which is how it would be made), and it also is machinable if needed.
+The material has excellent metal-casting ability (which is how it would be made), and it is also machinable if needed.
 
-The material is excellently corrosion resistant against fresh and salt water, weak acids, weak alkalis, and organic solvents.
+The material is highly resistant to corrosion from fresh and salt water, weak acids, weak alkalis, and organic solvents.
 
 
 <hr class="subsection-divider" />
 
 <h2 id="client-report">Reflection</h2>
 
-1. **What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
+1. **What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
 
-I would want to consider the ergonomics of the handle of the design. Being able to survive mechanically is the bare minimum in terms of consumer products, so people won't buy my design if it isn't comforatable and easy to use. So, I would look into how to incorporate a more rounded handle into the design potencially with a rubber sleave.
+I would want to consider the ergonomics of the design's handle. Being able to survive mechanically is the bare minimum for a consumer product, so people won't buy my design if it isn't comfortable and easy to use. Therefore, I would look into how to incorporate a more rounded handle into the design, potentially with a rubber sleeve.
 
 2. **What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-I would need to learn a lot more about the casting process to make this wrench on a large scale. I would need to learn how to make the negative molds, and then ensure that my casting process is good enough that there are minimal voids and other casting defects.
+I would need to learn a lot more about the casting process to make this wrench on a large scale. I would need to learn how to make the negative molds and then ensure that my casting process is good enough to produce minimal voids and other casting defects.
 
 3. **Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
 
@@ -340,4 +340,4 @@ If my job depended on it, I would ask people I know who have the knowledge I'm m
 
 4. **As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-Lifelong learning is essential for engineers for two main reasons. First, there is an infinite amount of processes and methods that are the best approach for a given situation, so its imposible to ever know everything about everything. Second, there is constantly new methods and materials being developed, so to make sure you are using the best method for a given process you need to be constantly learning to stay up to date.
+Lifelong learning is essential for engineers for two main reasons. First, there are an infinite number of processes and methods that may be the best approach for a given situation, so it's impossible to know everything about everything. Second, new methods and materials are constantly being developed, so to make sure you are using the best method for a given process, you need to be constantly learning to stay up to date.
