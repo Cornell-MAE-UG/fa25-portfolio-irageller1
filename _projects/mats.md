@@ -200,7 +200,11 @@ Combined summary: max stress of 96ksi, and max deflection of 0.4667in.
 
 1. **How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?**
 
-   Answer
+The FEM and hand calculated maximum normal stresses are significantly different. Finding the percent difference:
+
+`|(35.6-96.2)/([35.6+96.2]/2)| * 100% = 92%`
+
+This large difference is due to the stress concentrations that reveal themselves through the the FEM. Because of the sharp corners of the wrench with no fillet, there is an immense stress concentration that wasn't accounted for in the simple hand calculation.
 
 2. **How do the FEM and hand calculated displacements compare? If they differ, why?**
 
